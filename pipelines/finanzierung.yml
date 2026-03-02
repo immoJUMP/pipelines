@@ -1,0 +1,108 @@
+name: Finanzierung
+description: >
+  Pipeline zur Beschaffung der Immobilienfinanzierung –
+  von der Finanzierungsanfrage bis zur Kreditauszahlung.
+version: "1.0"
+trigger:
+  type: immojump_trigger
+  event: status_changed
+  filter:
+    status: Kaufvertrag in Vorbereitung
+
+stages:
+  - name: Finanzierungsbedarf ermitteln
+    status: Finanzierung in Planung
+    description: Gesamtfinanzierungsbedarf und Eigenkapitaleinsatz festlegen.
+    tasks:
+      - name: Gesamtkosten berechnen
+        type: action
+        description: >
+          Kaufpreis + Erwerbsnebenkosten (Grunderwerbsteuer 3,5–6,5 % je Bundesland,
+          Notarkosten ca. 1,5 %, Grundbucheintragung ca. 0,5 %,
+          Maklerprovision 0–3,57 %) + geplante Renovierungskosten summieren.
+      - name: Eigenkapital festlegen
+        type: action
+        description: >
+          Eigenkapitaleinsatz definieren (mind. 20 % der Gesamtkosten empfohlen).
+          Eigenkapitalquote und resultierende LTV (Loan-to-Value) berechnen.
+      - name: Finanzierungsunterlagen zusammenstellen
+        type: action
+        description: >
+          Einkommensnachweise (Gehaltsabrechnungen, Steuerbescheide),
+          Kontoauszüge, bestehende Kreditverträge, Immobilienunterlagen
+          (Exposé, Grundrisse, Fotos) bereitstellen.
+
+  - name: Bankgespräche & Angebote
+    status: Finanzierungsanfragen laufen
+    description: Mehrere Kreditangebote einholen und vergleichen.
+    tasks:
+      - name: Finanzierungsanfragen stellen
+        type: action
+        description: >
+          Mindestens drei Kreditinstitute oder einen unabhängigen Finanzierungsmakler
+          (z. B. Dr. Klein, Interhyp) mit identischen Unterlagen anfragen.
+      - name: Angebote vergleichen
+        type: check
+        description: >
+          Sollzinssatz, Effektivzins, Tilgungssatz, Zinsbindungsdauer,
+          Sondertilgungsmöglichkeiten und Bereitstellungszinsen gegenüberstellen.
+      - name: Kreditangebot auswählen
+        type: action
+        description: Bestes Angebot unter Berücksichtigung von Konditionen und Hausbank-Beziehung wählen.
+        automation:
+          node: ImmoJump
+          operation: assignTag
+          params:
+            tag: Finanzierung gesichert
+
+  - name: Kreditantrag
+    status: Kreditantrag eingereicht
+    description: Formellen Kreditantrag bei der gewählten Bank einreichen.
+    tasks:
+      - name: Kreditantrag einreichen
+        type: action
+        description: Vollständigen Kreditantrag mit allen Unterlagen bei der Bank einreichen.
+      - name: Rückfragen der Bank beantworten
+        type: check
+        description: >
+          Eventuelle Nachforderungen der Bank (weitere Unterlagen,
+          Erläuterungen) zeitnah bearbeiten.
+      - name: Wertgutachten begleiten
+        type: check
+        description: >
+          Bankinternen Gutachter oder Sachverständigen zur Besichtigung
+          begleiten und Fragen zum Objekt beantworten.
+
+  - name: Darlehenszusage & Vertragsabschluss
+    status: Finanzierung zugesagt
+    description: Kreditvertrag prüfen und unterzeichnen.
+    tasks:
+      - name: Darlehenszusage prüfen
+        type: check
+        description: >
+          Darlehensvertragsentwurf auf Übereinstimmung mit dem Angebot prüfen:
+          Zinssatz, Laufzeit, Tilgung, Nebenkosten.
+      - name: Kreditvertrag unterzeichnen
+        type: action
+        description: Darlehensvertrag bei der Bank oder per Postident unterzeichnen.
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Finanzierung abgeschlossen
+
+  - name: Kreditauszahlung
+    status: Finanzierung abgeschlossen
+    description: Valutierung des Darlehens nach Erfüllung aller Auszahlungsvoraussetzungen.
+    tasks:
+      - name: Auszahlungsvoraussetzungen erfüllen
+        type: check
+        description: >
+          Auflassungsvormerkung im Grundbuch, bezahlte Grunderwerbsteuer und
+          vorliegende Baugenehmigungen (falls erforderlich) als Voraussetzungen sicherstellen.
+      - name: Auszahlungsauftrag erteilen
+        type: action
+        description: Bank über Erfüllung der Voraussetzungen informieren und Valutierung beauftragen.
+      - name: Zahlungseingang bestätigen
+        type: check
+        description: Eingang des Darlehensbetrags auf dem Notaranderkonto oder eigenem Konto bestätigen.

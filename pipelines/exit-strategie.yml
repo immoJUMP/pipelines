@@ -1,0 +1,166 @@
+name: Exit-Strategie
+description: >
+  Pipeline für den Verkauf einer Bestandsimmobilie –
+  von der Verkaufsentscheidung bis zur Schlüsselübergabe an den Käufer.
+version: "1.0"
+trigger:
+  type: immojump_trigger
+  event: tag_assigned
+  filter:
+    tag: Exit geplant
+
+stages:
+  - name: Verkaufsvorbereitung
+    status: Verkauf in Vorbereitung
+    description: Immobilie und Unterlagen für den Verkauf vorbereiten.
+    tasks:
+      - name: Marktpreisanalyse durchführen
+        type: action
+        description: >
+          Aktuellen Marktwert anhand von Vergleichsverkäufen (z. B. Gutachterausschuss,
+          ImmobilienScout24 Preisatlas) und Ertragswertverfahren ermitteln.
+      - name: Spekulationsfrist prüfen
+        type: check
+        description: >
+          10-jährige Spekulationsfrist (§ 23 EStG) prüfen:
+          Verkauf innerhalb von 10 Jahren nach Anschaffung führt zu
+          steuerpflichtigem Veräußerungsgewinn (Ausnahme: Eigennutzung).
+      - name: Unterlagen zusammenstellen
+        type: action
+        description: >
+          Grundbuchauszug, Energieausweis, Baupläne, Grundrisse, Mietverträge,
+          Betriebskostenabrechnungen, Protokolle der Eigentümerversammlungen
+          und Teilungserklärung (bei WEG) bereitstellen.
+      - name: Objekt aufwerten
+        type: check
+        description: >
+          Sinnvolle Kleinreparaturen und kosmetische Maßnahmen durchführen,
+          um den Verkaufspreis zu maximieren (ROI abwägen).
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Verkauf in Vorbereitung
+
+  - name: Vermarktung
+    status: Vermarktung
+    description: Immobilie am Markt anbieten und Kaufinteressenten gewinnen.
+    tasks:
+      - name: Exposé erstellen
+        type: action
+        description: >
+          Hochwertiges Exposé mit professionellen Fotos, Grundrissen,
+          Lage- und Ausstattungsbeschreibung sowie Wirtschaftlichkeitsdaten
+          (Mietrendite, Cashflow) erstellen.
+      - name: Vertriebsstrategie festlegen
+        type: check
+        description: >
+          Entscheidung: Eigenvermarktung (Portale wie ImmobilienScout24, ImmoWelt)
+          oder Beauftragung eines Maklers (Provision: Käufer max. 3,57 %,
+          Verkäufer verhandelbar – §§ 656a ff. BGB).
+      - name: Inserat veröffentlichen
+        type: action
+        description: Exposé auf den gewählten Kanälen veröffentlichen.
+        automation:
+          node: ImmoJump
+          operation: assignTag
+          params:
+            tag: Aktiv vermarktet
+      - name: Anfragen bearbeiten
+        type: action
+        description: >
+          Kaufanfragen qualifizieren: Eigenkapitalnachweis oder
+          Finanzierungsbestätigung der Bank des Kaufinteressenten einholen.
+
+  - name: Verkaufsverhandlungen
+    status: Angebot erhalten
+    description: Kaufangebote prüfen und Kaufpreis verhandeln.
+    tasks:
+      - name: Angebote auswerten
+        type: check
+        description: >
+          Höhe des Kaufpreises, Zahlungsfähigkeit des Käufers und
+          gewünschte Übergabetermine gegenüberstellen.
+      - name: Verhandlungen führen
+        type: action
+        description: Kaufpreis und Konditionen mit dem Interessenten verhandeln.
+      - name: Käufer auswählen
+        type: action
+        description: Bestes Angebot annehmen und Käufer verbindlich informieren.
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Kaufvertrag in Vorbereitung
+
+  - name: Notarieller Kaufvertrag
+    status: Kaufvertrag in Vorbereitung
+    description: Kaufvertrag beim Notar vorbereiten und beurkunden.
+    tasks:
+      - name: Notar beauftragen
+        type: action
+        description: >
+          Notar (üblicherweise vom Käufer gewählt) mit Erstellung des
+          Kaufvertragsentwurfs beauftragen; Verkäufer erhält Entwurf zur Prüfung.
+      - name: Kaufvertragsentwurf prüfen
+        type: check
+        description: >
+          Prüfung auf korrekte Parteien, Kaufpreis, Übergangsregelungen
+          für Mietverhältnisse und eventuelle Gewährleistungsausschlüsse.
+      - name: Beurkundung durchführen
+        type: action
+        description: Kaufvertrag beim Notar unterzeichnen lassen.
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Beurkundet
+
+  - name: Kaufpreiseingang & Übergabe
+    status: Übergabe
+    description: Kaufpreis vereinnahmen und Immobilie übergeben.
+    tasks:
+      - name: Kaufpreis vereinnahmen
+        type: check
+        description: >
+          Eingang des Kaufpreises auf eigenem Konto oder Notaranderkonto bestätigen
+          (nach Fälligkeit: Auflassungsvormerkung und ggf. Lastenfreistellung).
+      - name: Übergabeprotokoll erstellen
+        type: action
+        description: >
+          Zustand der Immobilie, Zählerstände und übergebene Unterlagen
+          (Schlüssel, Baupläne, Garantiedokumente) im Protokoll festhalten.
+      - name: Schlüsselübergabe durchführen
+        type: action
+        description: Alle Schlüssel an den Käufer übergeben.
+      - name: Objekt als verkauft markieren
+        type: action
+        description: Immobilie in immoJUMP abschließen.
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Verkauft
+
+  - name: Nachbereitung
+    status: Verkauft
+    description: Steuerliche und administrative Abschlussarbeiten nach dem Verkauf.
+    tasks:
+      - name: Steuerberatung beauftragen
+        type: action
+        description: >
+          Steuerberater über den Verkauf informieren; Veräußerungsgewinn
+          (falls steuerpflichtig) in der Einkommensteuererklärung angeben.
+      - name: Erlös reinvestieren (optional)
+        type: check
+        description: >
+          Verkaufserlös für Reinvestition in neue Objekte oder
+          Darlehenstilgung einplanen.
+      - name: Portfolio-Analyse aktualisieren
+        type: action
+        description: Gesamtrendite des Investments (IRR, Gesamtrendite) dokumentieren.
+        automation:
+          node: ImmoJump
+          operation: removeTag
+          params:
+            tag: Exit geplant
