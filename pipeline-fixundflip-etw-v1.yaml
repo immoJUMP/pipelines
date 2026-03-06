@@ -1,7 +1,7 @@
 version: 1
-exported_at: '2026-03-02T19:39:02.015278Z'
+exported_at: '2026-03-06T12:33:06.425544Z'
 pipeline:
-  name: Fix&Flip ETW Ankauf
+  name: ImmoMetrica x immoJUMP Ankaufspipeline ETW (v1)
   order: 0
   entity_type: immobilie
   description: null
@@ -15,15 +15,17 @@ statuses:
   activities:
   - activity_ref: activity-1
     title: Deal vorqualifizieren
-    description: '<p><strong>Was (Ergebnis):</strong> </p><p>Der Deal ist klar als
-      geeignet, nicht geeignet oder weitere Daten nötig dokumentiert und die Pflichtdaten
-      sind in der Kalkulation vorhanden.</p><p></p><p><strong>Warum:</strong> </p><p>Eine
-      einheitliche Vorqualifizierung stellt sicher, dass alle Fix-und-Flip-Teams mit
-      denselben Kriterien starten und nur passende Deals weiterbearbeiten.</p><p>&nbsp;</p><p><strong>Wie
-      (Schritte):</strong></p><ul class="list-disc ml-4"><li><p>Basisdaten aus Expose/Quelle
-      in die Immobilien-Kalkulation übertragen.</p></li><li><p>Suchprofil anhand der
-      Referenzkriterien pruefen und jedes Kriterium mit Ja/Nein dokumentieren.</p></li><li><p>Entscheidung
-      WEITER/RAUS/UNKLAR setzen und kurz begruenden.</p></li></ul><p>&nbsp;</p><p><strong>Referenz-Suchprofil
+    description: '<p><strong>Was (Ergebnis):</strong></p><p>Der Deal ist klar als
+      geeignet oder nicht geeignet (nach dem Suchprofil s.u.) klassifziert, Die Pflichtdaten
+      sind in der Kalkulation vorhanden.</p><p></p><p><strong>Warum:</strong></p><p>Diese
+      einheitliche Vorqualifizierung stellt sicher, dass nur passende Deals weiterbearbeitet
+      werden.</p><p>&nbsp;</p><p><strong>Wie (Schritte):</strong></p><ul class="list-disc
+      ml-4"><li><p>Basisdaten aus Expose/Quelle in die Immobilien-Kalkulation übertragen
+      (ggf. mit <a target="_blank" rel="noopener noreferrer" class="text-primary underline"
+      href="https://chromewebstore.google.com/detail/immokalkulationde-immojum/djkhhmkfhpgafmjlnkbladonkefdmchg?authuser=0&amp;hl=de">immoJUMP
+      Plugin</a>).</p></li><li><p>Suchprofil anhand der Referenzkriterien pruefen
+      und jedes Kriterium mit Ja/Nein dokumentieren.</p></li><li><p>Entscheidung WEITER/RAUS/UNKLAR
+      setzen und kurz begruenden.</p></li></ul><p>&nbsp;</p><p><strong>Referenz-Suchprofil
       (Beispiel):</strong></p><ul class="list-disc ml-4"><li><p>Objekt ist unvermietet
       oder kurzfristig frei werdend.</p></li><li><p>Kaufpreis pro m2 ist kleiner/gleich
       2.000 EUR.</p></li><li><p>Wohnflaeche ist kleiner/gleich 100 m2.</p></li><li><p>Zimmeranzahl
@@ -38,9 +40,9 @@ statuses:
       items-center gap-2" data-checked="false" data-type="taskItem"><label><input
       type="checkbox"><span></span></label><div><p>Die getroffene Entscheidung (WEITER/RAUS/UNKLAR)
       ist kurz begruendet.</p></div></li></ul><p>&nbsp;</p><p><strong>Abgabeformat:</strong>
-      im Tool als Notiz / Ergaenzung in der Immobilien Kalkulation / Kommentar</p><p></p><p><strong>Hilfe:
-      </strong></p><ul class="list-disc ml-4"><li><p><a target="_blank" rel="noopener
-      noreferrer" class="text-primary underline" href="https://easy.immojump.de/perfekte-aktivitaetenbeschreibung-profi-investoren/">Loom-Erklärvideo
+      im Tool als Notiz / Ergaenzung in der Immobilien Kalkulation / Kommentar</p><p></p><p><strong>Hilfe:</strong></p><ul
+      class="list-disc ml-4"><li><p><a target="_blank" rel="noopener noreferrer" class="text-primary
+      underline" href="https://easy.immojump.de/perfekte-aktivitaetenbeschreibung-profi-investoren/">Loom-Erklärvideo
       für diese Aufgabe</a></p></li></ul>'
     type: SONSTIGES
     activity_status: Geplant
@@ -95,23 +97,21 @@ statuses:
   activities:
   - activity_ref: activity-2
     title: Besichtigung anfragen
-    description: '<p><strong>Was (Ergebnis):</strong></p><p>Ein verbindlicher Besichtigungstermin
-      (mit Datum, Uhrzeit, Adresse und Ansprechpartner) ist im Deal dokumentiert und
-      der nächste Schritt zur Durchführung ist vorbereitet. Der Makler hat einen seriösen
-      und professionellen Eindruck von uns gewonnen.</p><p></p><p><strong>Warum:</strong></p><p>Ein
-      frueher Besichtigungstermin erhoeht die Abschlussgeschwindigkeit und reduziert
+    description: '<p><strong>Was (Ergebnis):</strong></p><p>Ein Besichtigungstermin
+      (mit Datum, Uhrzeit, Adresse und Ansprechpartner) ist im Deal dokumentiert.
+      Der Makler hat einen seriösen und professionellen Eindruck von uns gewonnen.</p><p></p><p><strong>Warum:</strong></p><p>Ein
+      früher Besichtigungstermin erhöht die Abschlussgeschwindigkeit und reduziert
       das Risiko, dass der Deal an andere Interessenten verloren geht.</p><p>&nbsp;</p><p><strong>Wie
       (Schritte):</strong></p><ol class="list-decimal ml-4"><li><p>Ansprechpartner
-      kontaktieren und Verfuegbarkeit klaeren.</p></li><li><p>Datum/Uhrzeit/Adresse
+      kontaktieren und Verfuegbarkeit klaeren (ersten oder letzten Besichtigungsslots
+      sind zu bevorzugen). Link zur <a target="_blank" rel="noopener noreferrer" class="text-primary
+      underline" href="https://workspace.google.com/intl/de/resources/appointment-scheduling/">Google-Kalender-Reservierungsseite/Calendly</a></p></li><li><p>Datum/Uhrzeit/Adresse
       und Treffpunkt verbindlich abstimmen.</p></li><li><p>Termin im Deal dokumentieren
       und Bestaetigung festhalten.</p></li><li><p>Fehlende Basisunterlagen anfordern
       (Expose, Grundriss, ggf. Hausgeld/Wirtschaftsplan).</p></li></ol><p>&nbsp;</p><p><strong>ACs/Qualitaetskriterien:</strong></p><ul
       data-type="taskList"><li class="flex items-center gap-2" data-checked="false"
       data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Terminangaben
-      sind vollstaendig im Kalender hinterlegt: Datum, Uhrzeit, Adresse, Ansprechpartner.</p></div></li><li
-      class="flex items-center gap-2" data-checked="false" data-type="taskItem"><label><input
-      type="checkbox"><span></span></label><div><p>Kommunikationsnachweis (mit Kanal
-      Telefon/Mail) sind im Deal dokumentiert.</p><p></p></div></li></ul><p></p><p><strong>Hilfe:</strong></p><ul
+      sind vollstaendig im Kalender hinterlegt: Datum, Uhrzeit, Adresse, Ansprechpartner.</p><p></p><p></p></div></li></ul><p></p><p><strong>Hilfe:</strong></p><ul
       class="list-disc ml-4"><li><p><a target="_blank" rel="noopener noreferrer" class="text-primary
       underline" href="https://easy.immojump.de/perfekte-aktivitaetenbeschreibung-profi-investoren/">Loom-Erklaervideo
       fuer diese Aufgabe</a></p></li></ul>'
@@ -135,9 +135,9 @@ statuses:
       order: 0
       actions:
       - priority: Mittel
+        target_status_id: 186
         target_status_name: Besichtigung durchführen
         type: STATUS_CHANGE
-        target_status_id: 186
         target_status_ref: status-3
 - status_ref: status-3
   name: Besichtigung durchführen
@@ -149,11 +149,13 @@ statuses:
     description: '<p><strong>Was (Ergebnis):</strong></p><p>Die Vor-Ort-Besichtigung
       wurde vollständig dokumentiert: Es wurden mindestens fünf Fotos gemacht, das
       Exposé wurde mit dem Ist-Zustand abgeglichen, es wurde eine klare Empfehlung
-      abgegeben und die Entscheidung zur Fortsetzung des Deals getroffen. Der Makler
-      bzw. der Eigentümer hat unser verbindliches und vertrauenswürdiges Auftreten
-      gespürt.</p><p></p><p><strong>Warum:</strong></p><p>Wir wollen die Angaben im
-      Expose/Unterlagen verifizieren und riskante Deals aussortieren. Die Bescihtigung
-      verhindert teure Fehlentscheidungen vor Angebot und Finanzierung.</p><p>&nbsp;</p><p><strong>Wie
+      abgegeben und die Entscheidung zur Fortsetzung des Deals getroffen. Wir verstehen,
+      warum der Eigentümer verkaufen möchte und wie seine präferierten nächsten Schritte
+      sind. Der Makler bzw. der Eigentümer hat unser verbindliches und vertrauenswürdiges
+      Auftreten gespürt.</p><p></p><p><strong>Warum:</strong></p><p>Wir wollen die
+      Angaben im Expose/Unterlagen verifizieren und riskante Deals aussortieren. Die
+      Besichtigung verhindert teure Fehlentscheidungen und bietet die Möglichkeit
+      an Platz 1 für den Makler/Eigentümer zu kommen. </p><p>&nbsp;</p><p><strong>Wie
       (Schritte):</strong></p><ol class="list-decimal ml-4"><li><p>Objekt strukturiert
       begehen (Lage, Haus, Einheit, Technik, Gemeinschaftsflaechen).</p></li><li><p>Ist-Zustand
       mit Expose/Annahmen abgleichen und relevante Abweichungen notieren.</p></li><li><p>Risiken/Show-Stopper
@@ -191,9 +193,9 @@ statuses:
       order: 0
       actions:
       - priority: Mittel
+        target_status_id: 187
         target_status_name: Angebot abgeben
         type: STATUS_CHANGE
-        target_status_id: 187
         target_status_ref: status-4
     - key: JA
       label: Ja
@@ -285,23 +287,20 @@ statuses:
     description: <p><strong>Was (Ergebnis):</strong></p><p>Das Kaufpreisangebot wurde
       verbindlich verschickt, der Versand ist im Deal dokumentiert und die naechste
       Nachverfolgung ist terminiert. Der Makler bzw. Eigentuemer hat unser professionelles
-      und entscheidungsfaehiges Auftreten wahrgenommen.</p><p></p><p><strong>Warum:</strong></p><p>Ein
+      und verbindliches Auftreten wahrgenommen.</p><p></p><p><strong>Warum:</strong></p><p>Ein
       schnelles, klares Angebot erhoeht die Abschlusswahrscheinlichkeit und verhindert,
       dass der Deal an schnellere Bieter verloren geht.</p><p>&nbsp;</p><p><strong>Wie
       (Schritte):</strong></p><ol class="list-decimal ml-4"><li><p>Kaufpreisangebot
       mit den finalen Konditionen erstellen (Preis, Fristen, ggf. Vorbehalte).</p></li><li><p>Angebot
-      ueber den vereinbarten Kanal verschicken und Versandzeitpunkt festhalten.</p></li><li><p>Empfang
-      bestaetigen lassen und Follow-up-Termin zur Rueckmeldung eintragen.</p></li><li><p>Alle
+      ueber Mail verschicken</p></li><li><p>Anrufen um den Erhalt zu bestätigen</p></li><li><p>Alle
       zugehoerigen Dokumente/Nachweise im Deal ablegen.</p></li></ol><p>&nbsp;</p><p><strong>ACs/Qualitaetskriterien:</strong></p><ul
       data-type="taskList"><li class="flex items-center gap-2" data-checked="false"
       data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Angebot
-      mit Preis und Kernkonditionen ist im Deal dokumentiert/abgelegt.</p></div></li><li
+      mit Preis und Versandzeitpunkt ist im Deal dokumentiert/abgelegt.</p><p></p></div></li><li
       class="flex items-center gap-2" data-checked="false" data-type="taskItem"><label><input
-      type="checkbox"><span></span></label><div><p>Versandkanal und Versandzeitpunkt
-      sind nachvollziehbar dokumentiert.</p></div></li><li class="flex items-center
-      gap-2" data-checked="false" data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Follow-up-Termin
-      zur Rueckmeldung ist gesetzt.</p></div></li></ul><p></p><p><strong>Hilfe:</strong></p><ul
-      class="list-disc ml-4"><li><p><a target="_blank" rel="noopener noreferrer" class="text-primary
+      type="checkbox"><span></span></label><div><p>Follow-up-Termin zur Rueckmeldung
+      ist gesetzt.</p></div></li></ul><p></p><p><strong>Hilfe:</strong></p><ul class="list-disc
+      ml-4"><li><p><a target="_blank" rel="noopener noreferrer" class="text-primary
       underline" href="https://easy.immojump.de/perfekte-aktivitaetenbeschreibung-profi-investoren/">Loom-Erklaervideo
       fuer diese Aufgabe</a></p></li></ul>
     type: SONSTIGES
@@ -325,21 +324,18 @@ statuses:
   activities:
   - activity_ref: activity-6
     title: Unterlagenvollstaendigkeit pruefen
-    description: '<p><strong>Was (Ergebnis):</strong></p><ul class="list-disc ml-4"><li><p>Es
+    description: <p><strong>Was (Ergebnis):</strong></p><ul class="list-disc ml-4"><li><p>Es
       ist eindeutig dokumentiert, ob alle SOLL-Unterlagen vollständig vorliegen. Fehlende
-      Dokumente sind konkret benannt und der passende nächste Schritt ist ausgelöst.</p></li><li><p>SOLL-Liste:</p><ul
-      class="list-disc ml-4"><li><p>Expose</p></li><li><p>Grundbuchauszug</p></li><li><p>WEG-Protokolle
-      (letzte drei Jahre)</p></li><li><p>Nebenkostenabrechnungen (letzten drei Jahre)
-      </p></li><li><p>Energieausweis</p></li><li><p>Grundrisse/Wohnflächenberechnung</p></li></ul></li><li><p>KANN-Liste:</p><ul
+      Dokumente sind konkret benannt.</p></li><li><p>SOLL-Liste:</p><ul class="list-disc
+      ml-4"><li><p>Expose</p></li><li><p>Grundbuchauszug</p></li><li><p>WEG-Protokolle
+      (letzte drei Jahre)</p></li><li><p>Nebenkostenabrechnungen (letzten drei Jahre)</p></li><li><p>Energieausweis</p></li><li><p>Grundrisse/Wohnflächenberechnung</p></li></ul></li><li><p>KANN-Liste:</p><ul
       class="list-disc ml-4"><li><p>Lageberschreibung</p></li></ul></li></ul><p></p><p><strong>Warum:</strong></p><p>Ohne
-      vollständige Unterlagen sind Kaufentscheidung, Preisbewertung und Risikoprüfung
-      unsicher. Die Vollständigkeitsprüfung verhindert Fehlentscheidungen und spart
-      Zeit in den Folgephasen.</p><p></p><p><strong>Wie (Schritte):</strong></p><ol
-      class="list-decimal ml-4"><li><p>SOLL-Liste für dieses Objekt prüfen und vorhandene
-      Dokumente im Deal dagegen abgleichen.</p></li><li><p>Fehlende Unterlagen einzeln
-      erfassen (klar benennen, keine Sammelbegriffe).</p></li><li><p>Entscheidung
-      setzen: vollständig (Ja) oder unvollständig (Nein).</p></li><li><p>Bei Nein
-      direkte Folgeaktivität starten: „Fehlende Unterlagen anfordern“.</p></li></ol><p>&nbsp;</p><p><strong>ACs/Qualitätskriterien:</strong></p><ul
+      vollständige Unterlagen sind Kaufentscheidung und Preisbewertungunsicher. Die
+      Vollständigkeitsprüfung verhindert Fehlentscheidungen und spart Zeit in den
+      Folgephasen.</p><p></p><p><strong>Wie (Schritte):</strong></p><ol class="list-decimal
+      ml-4"><li><p>SOLL-Liste für dieses Objekt prüfen und vorhandene Dokumente im
+      Deal dagegen abgleichen.</p></li><li><p>Fehlende Unterlagen einzeln erfassen
+      (klar benennen).</p></li></ol><p>&nbsp;</p><p><strong>ACs/Qualitätskriterien:</strong></p><ul
       data-type="taskList"><li class="flex items-center gap-2" data-checked="false"
       data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Abgleich
       wurde gegen die definierte SOLL-Liste durchgeführt.</p></div></li><li class="flex
@@ -350,7 +346,7 @@ statuses:
       Ja/Nein ist gesetzt und Folgeaktion ist konsistent ausgelöst.</p></div></li></ul><p></p><p><strong>Hilfe:</strong></p><ul
       class="list-disc ml-4"><li><p><a target="_blank" rel="noopener noreferrer" class="text-primary
       underline" href="https://easy.immojump.de/perfekte-aktivitaetenbeschreibung-profi-investoren/">Loom-Erklärvideo
-      für diese Aufgabe</a></p></li></ul>'
+      für diese Aufgabe</a></p></li></ul>
     type: SONSTIGES
     activity_status: Geplant
     priority: Mittel
@@ -361,7 +357,7 @@ statuses:
     recurrence_rule: null
     recurrence_timezone: null
     next_occurrence: null
-    next_activity_ref: activity-8
+    next_activity_ref: activity-7
     assigned_role_id: null
     assigned_role_name: null
     outcomes:
@@ -370,12 +366,13 @@ statuses:
       description: Vollstaendig - weiter zur Pruefung
       order: 0
       actions:
-      - type: CREATE_ACTIVITY
-        title: Unterlagen prüfen
+      - activity_status: Geplant
         activity_type: NOTIZ
-        activity_status: Geplant
         priority: NA
         start_in_days: 0
+        template_id: f5a5c8f6-812c-4ea6-a4f9-d7dc931bc16f
+        title: Unterlagen prüfen
+        type: CREATE_ACTIVITY
     - key: NEIN
       label: Nein
       description: Fehlende Unterlagen anfordern
@@ -385,7 +382,7 @@ statuses:
         activity_type: SONSTIGES
         priority: Mittel
         start_in_days: 0
-        template_id: 1f6e1c03-a523-48c5-b4b4-68ab0188fa79
+        template_id: 7673af26-8982-4436-9d20-bdeda35612e6
         title: Fehlende Unterlagen anfordern
         type: CREATE_ACTIVITY
   - activity_ref: activity-7
@@ -396,10 +393,10 @@ statuses:
       kann.</p><p></p><p><strong>Warum:</strong></p><p>Preisrelevante Abweichungen
       muessen vor der Finanzierungsentscheidung transparent sein.</p><p></p><p><strong>Wie
       (Schritte):</strong></p><ol class="list-decimal ml-4"><li><p>Unterlagen auf
-      wertrelevante Abweichungen pruefen.</p></li><li><p>Finanzielle Auswirkung je
-      Faktor quantifizieren (EUR-Betrag nachvollziehbar herleiten).</p></li><li><p>Entscheidung
-      ausloesen: Nachverhandlung starten oder Finanzierung fortfuehren (inkl. kurzer
-      Begruendung im Deal).</p></li></ol><p></p><p><strong>ACs/Qualitaetskriterien:</strong></p><ul
+      Abweichungen pruefen.</p></li><li><p>Finanzielle Auswirkung je Faktor quantifizieren
+      (EUR-Betrag nachvollziehbar herleiten).</p></li><li><p>Entscheidung ausloesen:
+      Nachverhandlung starten oder Finanzierung fortfuehren (inkl. kurzer Begruendung
+      im Deal).</p></li></ol><p></p><p><strong>ACs/Qualitaetskriterien:</strong></p><ul
       data-type="taskList"><li class="flex items-center gap-2" data-checked="false"
       data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Jede
       Abweichung enthaelt einen nachvollziehbaren EUR-Wert.</p></div></li><li class="flex
@@ -441,93 +438,12 @@ statuses:
         target_status_name: Finanzierung
         type: STATUS_CHANGE
         target_status_ref: status-7
-  - activity_ref: activity-8
-    title: Fehlende Unterlagen anfordern
-    description: <p><strong>Was (Ergebnis):</strong></p><p>Alle fehlenden Unterlagen
-      sind konkret angefordert, mit Frist und Ansprechpartner im Deal dokumentiert.
-      Die Nachverfolgung ist terminiert und der Rücklauf kann eindeutig geprüft werden.</p><p></p><p><strong>Warum:</strong></p><p>Ohne
-      vollständige Unterlagen sind Objektprüfung, Preisbewertung und Risikoentscheidung
-      unsicher. Eine saubere Anforderung vermeidet Verzögerungen und hält den Deal
-      prozessfähig.</p><p>&nbsp;</p><p><strong>Wie (Schritte):</strong></p><ol class="list-decimal
-      ml-4"><li><p>Fehlende Dokumente aus der SOLL-Liste einzeln und eindeutig benennen.</p></li><li><p>Anfrage
-      an Makler/Eigentümer mit klarer Frist und gewünschtem Dateiformat versenden.</p></li><li><p>Versand
-      im Deal dokumentieren (Datum, Kanal, Ansprechpartner, Inhalt).</p></li><li><p>Wiedervorlage
-      setzen und bei Fristablauf aktiv nachfassen.</p></li></ol><p>&nbsp;</p><p><strong>ACs/Qualitätskriterien:</strong></p><ul
-      data-type="taskList"><li class="flex items-center gap-2" data-checked="false"
-      data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Fehlende
-      Unterlagen sind einzeln und ohne Sammelbegriffe dokumentiert.</p></div></li><li
-      class="flex items-center gap-2" data-checked="false" data-type="taskItem"><label><input
-      type="checkbox"><span></span></label><div><p>Frist, Ansprechpartner und Kommunikationskanal
-      sind im Deal hinterlegt.</p></div></li><li class="flex items-center gap-2" data-checked="false"
-      data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Versandnachweis
-      ist vorhanden (E-Mail/Anruf/Kommentar im Deal).</p></div></li><li class="flex
-      items-center gap-2" data-checked="false" data-type="taskItem"><label><input
-      type="checkbox"><span></span></label><div><p>Nachfassdatum ist gesetzt und sichtbar.</p></div></li></ul><p></p><p><strong>Hilfe:</strong></p><ul
-      class="list-disc ml-4"><li><p><a target="_blank" rel="noopener noreferrer" class="text-primary
-      underline" href="https://easy.immojump.de/perfekte-aktivitaetenbeschreibung-profi-investoren/">Loom-Erklärvideo
-      für diese Aufgabe</a></p></li></ul>
-    type: SONSTIGES
-    activity_status: Geplant
-    priority: Mittel
-    start_in_days: 0
-    end_in_days: 0
-    mode: task
-    decision_question: null
-    recurrence_rule: null
-    recurrence_timezone: null
-    next_occurrence: null
-    next_activity_ref: activity-9
-    assigned_role_id: null
-    assigned_role_name: null
-    outcomes: []
-  - activity_ref: activity-9
-    title: Unterlagen pruefen
-    description: <p><strong>Was (Ergebnis):</strong></p><p>Die Objektunterlagen sind
-      fachlich geprüft, alle relevanten Risiken und Abweichungen sind dokumentiert
-      und die Grundlage für die nächste Entscheidungsstufe ist sauber im Deal hinterlegt.</p><p></p><p><strong>Warum:</strong></p><p>Eine
-      strukturierte Unterlagenprüfung reduziert Fehlentscheidungen, macht preisrelevante
-      Risiken früh sichtbar und erhöht die Sicherheit vor Nachverhandlung oder Finanzierung.
-      </p><p>&nbsp;</p><p><strong>Wie (Schritte):</strong></p><ol class="list-decimal
-      ml-4"><li><p>Alle vorliegenden Unterlagen vollständig sichten (WEG, Protokolle,
-      Betriebskosten, Grundbuch/Aufteilung, Exposé, sonstige Nachweise).</p></li><li><p>Abweichungen,
-      Risiken und offene Punkte je Unterlage konkret erfassen und mit Beleg-Link im
-      Deal dokumentieren.</p></li><li><p>Auswirkungen auf Preis, Aufwand und Zeitplan
-      in der Kalkulation ergänzen.</p></li><li><p>Klare Prüfeinschätzung für den nächsten
-      Schritt festhalten (z. B. unkritisch / klärungsbedürftig / nachverhandlungsrelevant).</p></li></ol><p>&nbsp;</p><p><strong>ACs/Qualitätskriterien:</strong></p><ul
-      data-type="taskList"><li class="flex items-center gap-2" data-checked="false"
-      data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Alle
-      verfügbaren Unterlagen wurden geprüft und im Deal referenziert.</p></div></li><li
-      class="flex items-center gap-2" data-checked="false" data-type="taskItem"><label><input
-      type="checkbox"><span></span></label><div><p>Risiken/Abweichungen sind konkret
-      beschrieben und mit Beleg verknüpft.</p></div></li><li class="flex items-center
-      gap-2" data-checked="false" data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Preis-
-      oder Prozessauswirkungen sind nachvollziehbar dokumentiert.</p></div></li><li
-      class="flex items-center gap-2" data-checked="false" data-type="taskItem"><label><input
-      type="checkbox"><span></span></label><div><p>Eine eindeutige Prüfeinschätzung
-      für den Folgeschritt ist hinterlegt.</p></div></li></ul><p></p><p><strong>Hilfe:</strong></p><ul
-      class="list-disc ml-4"><li><p><a target="_blank" rel="noopener noreferrer" class="text-primary
-      underline" href="https://easy.immojump.de/perfekte-aktivitaetenbeschreibung-profi-investoren/">Loom-Erklärvideo
-      für diese Aufgabe</a></p></li></ul>
-    type: SONSTIGES
-    activity_status: Geplant
-    priority: Mittel
-    start_in_days: 0
-    end_in_days: 2
-    mode: task
-    decision_question: null
-    recurrence_rule: null
-    recurrence_timezone: null
-    next_occurrence: null
-    next_activity_ref: activity-7
-    assigned_role_id: null
-    assigned_role_name: null
-    outcomes: []
 - status_ref: status-6
   name: Nachverhandlung
   order: 8
   entity_type: immobilie
   activities:
-  - activity_ref: activity-10
+  - activity_ref: activity-8
     title: Kaufpreis nachverhandeln
     description: <p><strong>Was (Ergebnis):</strong></p><p>Neues Angebot mit Preis
       und Konditionen ist kommuniziert und im Deal dokumentiert. Reaktion und naechster
@@ -554,11 +470,11 @@ statuses:
     recurrence_rule: null
     recurrence_timezone: null
     next_occurrence: null
-    next_activity_ref: activity-11
+    next_activity_ref: activity-9
     assigned_role_id: null
     assigned_role_name: null
     outcomes: []
-  - activity_ref: activity-11
+  - activity_ref: activity-9
     title: Annahme des Nachverhandlungsangebots entscheiden
     description: <p><strong>Was (Ergebnis):</strong></p><p>Entscheidung Ja/Nein ist
       dokumentiert und der Folgestatus ist gesetzt. Die Folgeaktion ist damit eindeutig
@@ -613,12 +529,12 @@ statuses:
   order: 9
   entity_type: immobilie
   activities:
-  - activity_ref: activity-12
+  - activity_ref: activity-10
     title: Finanzierungsanfrage vorbereiten
-    description: '<p><strong>Was (Ergebnis):</strong></p><p>Das Finanzierungspaket
-      für die Bank ist fertig</p><p></p><p>Pflichtdokumente: </p><ul class="list-disc
-      ml-4"><li><p>Fact-Sheet aus ImmoJUMP generiert </p></li><li><p>Freigabe für
-      die Unterlagen fertig gemacht </p></li></ul><p></p><p><strong>Warum:</strong></p><p>Ein
+    description: <p><strong>Was (Ergebnis):</strong></p><p>Das Finanzierungspaket
+      für die Bank ist fertig</p><p></p><p>Pflichtdokumente:</p><ul class="list-disc
+      ml-4"><li><p>Fact-Sheet mit benötigten Unterlagen aus ImmoJUMP generiert </p></li><li><p>Freigabe
+      für die Unterlagen fertig gemacht ( zum Beispiel Google Drive Link )</p></li></ul><p></p><p><strong>Warum:</strong></p><p>Ein
       vollstaendiges Unterlagenpaket beschleunigt Bankenpruefung und Zusage.</p><p></p><p><strong>Wie
       (Schritte):</strong></p><ol class="list-decimal ml-4"><li><p>Alle finanzierungsrelevanten
       Unterlagen zusammenstellen (Pflichtdokumente).</p></li><li><p>Vollstaendigkeit
@@ -630,7 +546,7 @@ statuses:
       data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Pflichtunterlagen
       sind vollstaendig und aktuell.</p></div></li><li class="flex items-center gap-2"
       data-checked="false" data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Dokumente
-      sind klar benannt und sofort auffindbar.</p></div></li></ul>'
+      sind klar benannt und sofort auffindbar.</p></div></li></ul>
     type: SONSTIGES
     activity_status: Geplant
     priority: Mittel
@@ -641,23 +557,21 @@ statuses:
     recurrence_rule: null
     recurrence_timezone: null
     next_occurrence: null
-    next_activity_ref: activity-13
+    next_activity_ref: activity-11
     assigned_role_id: null
     assigned_role_name: null
     outcomes: []
-  - activity_ref: activity-13
+  - activity_ref: activity-11
     title: Banken auswählen
-    description: <p><strong>Was (Ergebnis):</strong></p><p>Vergleich faehiger Banken
-      liegt vor und alle Anfragen sind im Deal dokumentiert. Rueckmeldungen sind strukturiert
-      erfasst, priorisiert und als Entscheidungsgrundlage hinterlegt.</p><p></p><p><strong>Warum:</strong></p><p>Die
-      richtige Bankenauswahl verbessert Konditionen und Zusagewahrscheinlichkeit.</p><p></p><p><strong>Wie
+    description: <p><strong>Was (Ergebnis):</strong></p><p>Vergleich verschiedener
+      Banken liegt vor und alle Anfragen sind im Deal dokumentiert. Rueckmeldungen
+      sind strukturiert erfasst.</p><p></p><p><strong>Warum:</strong></p><p>Die richtige
+      Bankenauswahl verbessert Konditionen und Zusagewahrscheinlichkeit.</p><p></p><p><strong>Wie
       (Schritte):</strong></p><ol class="list-decimal ml-4"><li><p>Passende Banken
-      nach Profil und Dealtyp vorselektieren (z.B. Volumen, Assetklasse, Region, Beleihung,
-      Strategie).</p></li><li><p>Unterlagenpaket an ausgewaehlte Banken senden und
-      Versand je Bank im Deal dokumentieren (Datum, Kanal, Ansprechpartner, Version
-      des Pakets).</p></li><li><p>Rueckmeldungen strukturiert vergleichen und priorisieren
-      (Zins, Tilgung, Laufzeit, Beleihung, Auflagen, Timing) und naechsten Schritt
-      festlegen.</p></li></ol><p></p><p></p><p><strong>ACs/Qualitaetskriterien:</strong></p><ul
+      nach Profil und Dealtyp vorselektieren (z.B. Volumen, Region, Beleihung, Strategie).</p></li><li><p>Unterlagenpaket
+      an ausgewaehlte Banken senden und dokumentieren (Datum, Kanal, Ansprechpartner).</p></li><li><p>Rueckmeldungen
+      strukturiert vergleichen und priorisieren (Zins, Tilgung, Laufzeit, Beleihung,
+      Auflagen, Timing) und naechsten Schritt festlegen.</p></li></ol><p></p><p></p><p><strong>ACs/Qualitaetskriterien:</strong></p><ul
       data-type="taskList"><li class="flex items-center gap-2" data-checked="false"
       data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Mindestens
       drei geeignete Banken wurden angefragt.</p></div></li><li class="flex items-center
@@ -673,11 +587,11 @@ statuses:
     recurrence_rule: null
     recurrence_timezone: null
     next_occurrence: null
-    next_activity_ref: activity-15
+    next_activity_ref: activity-13
     assigned_role_id: null
     assigned_role_name: null
     outcomes: []
-  - activity_ref: activity-14
+  - activity_ref: activity-12
     title: Finanzierungsvertrag pruefen/unterschreiben
     description: <p><strong>Was (Ergebnis):</strong></p><p>Finanzierungsvertrag ist
       geprüft, Unterschrift ist erfolgt und die finale Version ist im Deal abgelegt.
@@ -723,32 +637,19 @@ statuses:
       - priority: Mittel
         target_status_name: Notar
         type: STATUS_CHANGE
-  - activity_ref: activity-15
+  - activity_ref: activity-13
     title: Finanzierung verhandeln
-    description: 'Warum: Verhandelte Konditionen sichern Cashflow und Gesamtprofitabilitaet
-      des Deals.
-
-      Was (Ergebnis): Finale Finanzierungskonditionen sind verhandelt und im Deal
-      freigegeben.
-
-      Wie (Schritte):
-
-      - Vorliegende Angebote auf Kernparameter vergleichen.
-
-      - Zielkonditionen verhandeln und Kompromisse dokumentieren.
-
-      - Finales Angebot auswaehlen und begruenden.
-
-      Referenz / Beispiel: https://www.immo-jump.de/
-
-      ACs/Qualitaetskriterien:
-
-      - Finale Konditionen (Zins, Tilgung, Laufzeit) sind eindeutig dokumentiert.
-
-      - Auswahlentscheidung ist fachlich nachvollziehbar.
-
-      Abgabeformat: im Tool als Notiz / Ergaenzung in der Immobilien Kalkulation /
-      Kommentar'
+    description: <p><strong>Was (Ergebnis):</strong></p><p>Finale Finanzierungskonditionen
+      sind verhandelt und Darlehnsvertrag wird erstellt. </p><p></p><p><strong>Warum:</strong></p><p>Verhandelte
+      Konditionen sichern Cashflow und Gesamtprofitabilitaet des Deals.</p><p></p><p><strong>Wie
+      (Schritte):</strong></p><ol class="list-decimal ml-4"><li><p>Vorliegende Angebote
+      auf Kernparameter vergleichen. </p></li><li><p>Zielkonditionen verhandeln und
+      ggf. Kompromisse dokumentieren. </p></li><li><p>Finales Angebot auswaehlen</p><p></p></li></ol><p></p><p><strong>ACs/Qualitaetskriterien:</strong></p><ul
+      data-type="taskList"><li class="flex items-center gap-2" data-checked="false"
+      data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Gute
+      Finanzierungskonditionen ausgehandelt</p></div></li><li class="flex items-center
+      gap-2" data-checked="false" data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Darlehensvertrag
+      wird von der Bank erstellt</p></div></li></ul>
     type: SONSTIGES
     activity_status: Geplant
     priority: Mittel
@@ -759,7 +660,7 @@ statuses:
     recurrence_rule: null
     recurrence_timezone: null
     next_occurrence: null
-    next_activity_ref: activity-14
+    next_activity_ref: activity-12
     assigned_role_id: null
     assigned_role_name: null
     outcomes: []
@@ -768,7 +669,7 @@ statuses:
   order: 10
   entity_type: immobilie
   activities:
-  - activity_ref: activity-16
+  - activity_ref: activity-14
     title: Notartermin koordinieren / wahrnehmen
     description: '<p><strong>Was (Ergebnis):</strong></p><p>Termin mit Ort, Uhrzeit
       und Teilnehmern ist bestaetigt und dokumentiert.</p><p></p><p><strong>Warum:</strong></p><p>Ein
@@ -803,7 +704,7 @@ statuses:
     assigned_role_id: null
     assigned_role_name: null
     outcomes: []
-  - activity_ref: activity-17
+  - activity_ref: activity-15
     title: Kaufvertragsentwurf einholen
     description: <p><strong>Was (Ergebnis):</strong></p><p>Notar ist beauftragt und
       aktueller Kaufvertragsentwurf ist im Deal abgelegt. Der Entwurf ist vollstaendig
@@ -827,11 +728,11 @@ statuses:
     recurrence_rule: null
     recurrence_timezone: null
     next_occurrence: null
-    next_activity_ref: activity-18
+    next_activity_ref: activity-16
     assigned_role_id: null
     assigned_role_name: null
     outcomes: []
-  - activity_ref: activity-18
+  - activity_ref: activity-16
     title: Vertragsklauseln abstimmen/prüfen
     description: <p><strong>Was (Ergebnis):</strong></p><p>Alle offenen Klauselpunkte
       sind mit Status und Ergebnis dokumentiert.</p><p></p><p><strong>Warum:</strong></p><p>Abgestimmte
@@ -883,7 +784,7 @@ statuses:
     recurrence_rule: null
     recurrence_timezone: null
     next_occurrence: null
-    next_activity_ref: activity-16
+    next_activity_ref: activity-14
     assigned_role_id: null
     assigned_role_name: null
     outcomes: []
@@ -892,32 +793,20 @@ statuses:
   order: 12
   entity_type: immobilie
   activities:
-  - activity_ref: activity-19
+  - activity_ref: activity-17
     title: Deal wiedervorlegen
-    description: 'Warum: Eine Wiedervorlage verhindert, dass potenzielle Deals ohne
-      aktive Entscheidung liegen bleiben.
-
-      Was (Ergebnis): Nach Wiedervorlage ist eine Ja/Nein-Entscheidung mit Folgeschritt
-      dokumentiert.
-
-      Wie (Schritte):
-
-      - Wiedervorlagefrist pruefen und aktuellen Status ermitteln.
-
-      - Entscheidung verkauft oder reaktivieren treffen.
-
-      - Statuswechsel und Folgeaktion im Deal setzen.
-
-      Referenz / Beispiel: https://www.immo-jump.de/
-
-      ACs/Qualitaetskriterien:
-
-      - Entscheidung ist nach Ablauf der Frist dokumentiert.
-
-      - Passender Folgestatus wurde gesetzt.
-
-      Abgabeformat: im Tool als Notiz / Ergaenzung in der Immobilien Kalkulation /
-      Kommentar'
+    description: <p><strong>Was (Ergebnis):</strong></p><p>Bei dem Deal soll nachgefasst
+      werden. Nach Bedarf anrufen oder eine Mail versenden. Anschließend eine Ja/Nein-Entscheidung
+      mit Folgeschritt dokumentiert. </p><p></p><p><strong>Warum:</strong></p><p>Eine
+      Wiedervorlage verhindert, dass potenzielle Deals ohne aktive Entscheidung liegen
+      bleiben. </p><p></p><p><strong>Wie (Schritte):</strong></p><ol class="list-decimal
+      ml-4"><li><p>Wiedervorlagefrist pruefen </p></li><li><p>Ggf. Makler/Eigentümer
+      anrufen und aktuellen Status erfragen. </p></li><li><p>Entscheidung verkauft
+      oder reaktivieren treffen.</p></li><li><p>Statuswechsel und Folgeaktion im Deal
+      setzen.</p></li></ol><p></p><p></p><p><strong>ACs/Qualitaetskriterien:</strong></p><ul
+      data-type="taskList"><li class="flex items-center gap-2" data-checked="false"
+      data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Neuer
+      Stand zur Immobilie erfragt und dokumentiert</p></div></li></ul>
     type: SONSTIGES
     activity_status: Geplant
     priority: Mittel
@@ -937,27 +826,28 @@ statuses:
       description: Deal weg
       order: 0
       actions:
-      - type: STATUS_CHANGE
-        target_status_name: Archiv
+      - priority: Mittel
         target_status_id: 3287
-        priority: Mittel
+        target_status_name: Archiv
+        type: STATUS_CHANGE
     - key: NEIN
       label: Nein
       description: Erneut aufnehmen
       order: 1
       actions:
-      - type: STATUS_CHANGE
-        target_status_name: Nachverhandlung
+      - priority: Mittel
         target_status_id: 3282
-        priority: Mittel
-      - type: CREATE_ACTIVITY
+        target_status_name: Nachverhandlung
+        type: STATUS_CHANGE
+      - activity_status: Geplant
         activity_type: ANRUF
-        activity_status: Geplant
         priority: Mittel
         start_in_days: 0
         title: Neustart Kontakt/Status pruefen
+        type: CREATE_ACTIVITY
 - status_ref: status-10
   name: Archiv
   order: 13
   entity_type: immobilie
   activities: []
+communication_templates: []
