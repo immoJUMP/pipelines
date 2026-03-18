@@ -1,0 +1,118 @@
+name: Due Diligence
+description: >
+  Pipeline zur strukturierten Due-Diligence-Prüfung einer Immobilie –
+  rechtliche, technische und wirtschaftliche Analyse vor dem Kaufabschluss.
+version: "1.0"
+trigger:
+  type: immojump_trigger
+  event: status_changed
+  filter:
+    status: Angebot abgegeben
+
+stages:
+  - name: Unterlagen anfordern
+    status: Due Diligence
+    description: Alle relevanten Unterlagen vom Verkäufer/Makler zusammenstellen.
+    tasks:
+      - name: Unterlagenliste übermitteln
+        type: action
+        description: >
+          Standardliste der benötigten Dokumente an Verkäufer senden:
+          Grundbuchauszug, Flurkarte, Mietverträge, Nebenkostenabrechnungen,
+          Teilungserklärung (bei WEG), Energieausweis, Baupläne.
+      - name: Vollständigkeit der Unterlagen prüfen
+        type: check
+        description: Eingegangene Unterlagen auf Vollständigkeit und Aktualität kontrollieren.
+        automation:
+          node: ImmoJump
+          operation: assignTag
+          params:
+            tag: Unterlagen vollständig
+
+  - name: Rechtliche Prüfung
+    status: Due Diligence
+    description: Rechtliche Situation des Objekts und des Grundbuchs analysieren.
+    tasks:
+      - name: Grundbuch prüfen
+        type: check
+        description: >
+          Eigentumsverhältnisse, Belastungen (Abteilung II: Dienstbarkeiten,
+          Wegerechte), Grundpfandrechte (Abteilung III: Hypotheken, Grundschulden)
+          und Auflassungsvormerkungen kontrollieren.
+      - name: Mietverträge prüfen
+        type: check
+        description: >
+          Bestehende Mietverhältnisse auf Laufzeit, Kündigungsschutz,
+          Schönheitsreparaturklauseln und Indexierungsregelungen analysieren.
+      - name: WEG-Beschlusssammlung prüfen
+        type: check
+        description: >
+          Bei Wohnungseigentum: Protokolle der letzten drei Eigentümerversammlungen,
+          Beschlusssammlung und Hausgeldrückstände einsehen.
+      - name: Baugenehmigungen prüfen
+        type: check
+        description: >
+          Vorhandensein und Übereinstimmung von Baugenehmigungen mit dem
+          tatsächlichen Zustand des Gebäudes sicherstellen.
+
+  - name: Technische Prüfung
+    status: Due Diligence
+    description: Baulichen Zustand und Modernisierungsbedarf des Objekts bewerten.
+    tasks:
+      - name: Gebäudezustand bewerten
+        type: check
+        description: >
+          Dach, Fassade, Keller, Heizungsanlage, Elektro- und Sanitärinstallationen
+          durch Bausachverständigen oder eigene Expertise beurteilen.
+      - name: Renovierungsbedarf schätzen
+        type: action
+        description: Investitionsbedarf für Instandhaltung und Modernisierung kalkulieren.
+      - name: Energieausweis bewerten
+        type: check
+        description: >
+          Energieeffizienzklasse bewerten und mögliche Sanierungspflichten nach
+          GEG (Gebäudeenergiegesetz, in Kraft seit Nov. 2020 als Nachfolger der EnEV)
+          berücksichtigen – insbesondere Pflichten zur Heizungsanlage (§ 71 GEG).
+
+  - name: Wirtschaftliche Prüfung
+    status: Due Diligence
+    description: Rentabilität und Cashflow des Investments analysieren.
+    tasks:
+      - name: Ist-Mieten erheben
+        type: action
+        description: >
+          Aktuelle Nettokaltmieten je Einheit erfassen und mit Mietspiegelmieten
+          vergleichen (Mietsteigerungspotenzial ermitteln).
+      - name: Betriebskosten analysieren
+        type: action
+        description: >
+          Nicht umlagefähige Kosten (Verwaltung, Instandhaltungsrücklage,
+          Versicherung, Steuer) ermitteln und in Cashflow einrechnen.
+      - name: Finanzierungsmodell erstellen
+        type: action
+        description: >
+          Eigenkapitaleinsatz, Kreditrate (Zinsen + Tilgung), monatlichen
+          Cashflow und Eigenkapitalrendite (CoC-Return) berechnen.
+      - name: Risikobewertung vornehmen
+        type: check
+        description: >
+          Marktrisiken (Leerstand, Mietentwicklung), Klumpenrisiken und
+          steuerliche Aspekte (AfA, Spekulationsfrist) einschätzen.
+
+  - name: Ergebnisbewertung
+    status: Due Diligence abgeschlossen
+    description: Gesamtergebnis der Due Diligence zusammenfassen und Entscheidung treffen.
+    tasks:
+      - name: Due-Diligence-Bericht erstellen
+        type: action
+        description: >
+          Alle Prüfungsergebnisse in einem Bericht zusammenfassen:
+          Chancen, Risiken, Handlungsempfehlungen.
+      - name: Investitionsentscheidung treffen
+        type: check
+        description: Auf Basis des Berichts über Kauf, Nachverhandlung oder Ablehnung entscheiden.
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Kaufvertrag in Vorbereitung

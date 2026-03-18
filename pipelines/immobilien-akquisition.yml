@@ -1,0 +1,122 @@
+name: Immobilienakquisition
+description: >
+  Pipeline für den gesamten Akquisitionsprozess einer Immobilie –
+  vom ersten Lead bis zum beurkundeten Kaufvertrag.
+version: "1.0"
+trigger:
+  type: immojump_trigger
+  event: new_immobilie_created
+
+stages:
+  - name: Lead-Erfassung
+    status: Neu
+    description: Ersterfassung des Objekts im System.
+    tasks:
+      - name: Objektdaten erfassen
+        type: action
+        description: Grunddaten (Adresse, Typ, Kaufpreis) in immoJUMP anlegen.
+        automation:
+          node: ImmoJump
+          operation: createImmobilie
+      - name: Erstkontakt herstellen
+        type: notification
+        description: Verkäufer oder Makler kontaktieren und Exposé anfordern.
+
+  - name: Erstbewertung
+    status: In Prüfung
+    description: Schnelle Vorprüfung des Objekts anhand verfügbarer Unterlagen.
+    tasks:
+      - name: Lage analysieren
+        type: check
+        description: Makrolage (Stadt/Region) und Mikrolage (Straße, Infrastruktur) bewerten.
+      - name: Bruttorendite berechnen
+        type: action
+        description: >
+          Jahresnettokaltmiete / Kaufpreis * 100 – Zielrendite mind. 5 % (je nach Markt).
+      - name: Erste Bewertungsentscheidung
+        type: check
+        description: Objekt weiterverfolgen oder ablehnen?
+
+  - name: Besichtigung
+    status: Besichtigung geplant
+    description: Vor-Ort-Termin mit Verkäufer/Makler vereinbaren und durchführen.
+    tasks:
+      - name: Besichtigungstermin vereinbaren
+        type: action
+        description: Termin im Kalender eintragen und Bestätigung versenden.
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Besichtigung geplant
+      - name: Besichtigung durchführen
+        type: check
+        description: >
+          Zustand des Gebäudes, Modernisierungsbedarf, Mängel und Mietsituation prüfen.
+      - name: Besichtigungsprotokoll erstellen
+        type: action
+        description: Ergebnisse dokumentieren und dem Objekt in immoJUMP zuordnen.
+
+  - name: Detailprüfung & Angebot
+    status: Angebot vorbereiten
+    description: Detaillierte Kalkulationen durchführen und Kaufangebot erstellen.
+    tasks:
+      - name: Detailkalkulation erstellen
+        type: action
+        description: >
+          Nettokaufpreis, Nebenkosten (Grunderwerbsteuer, Notar, Makler),
+          Renovierungskosten und Finanzierungskosten in Modell erfassen.
+      - name: Kaufangebot formulieren
+        type: action
+        description: Schriftliches Angebot an Verkäufer/Makler übermitteln.
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Angebot abgegeben
+      - name: Verhandlungen führen
+        type: check
+        description: Kaufpreis und Konditionen mit dem Verkäufer verhandeln.
+
+  - name: Kaufvertrag & Beurkundung
+    status: Kaufvertrag in Vorbereitung
+    description: Notariellen Kaufvertrag vorbereiten und beurkunden lassen.
+    tasks:
+      - name: Notartermin beauftragen
+        type: action
+        description: Notar mit Erstellung des Kaufvertragsentwurfs beauftragen.
+      - name: Kaufvertragsentwurf prüfen
+        type: check
+        description: Entwurf durch Rechtsanwalt oder eigenen Sachverstand prüfen lassen.
+      - name: Beurkundung durchführen
+        type: action
+        description: Kaufvertrag beim Notar unterzeichnen.
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Beurkundet
+      - name: Kaufpreis bezahlen
+        type: action
+        description: >
+          Kaufpreis nach Fälligkeit (Auflassungsvormerkung, Grunderwerbsteuer)
+          auf Notaranderkonto oder direkt an Verkäufer überweisen.
+
+  - name: Übergabe
+    status: Übergabe
+    description: Schlüsselübergabe und Übernahme des Objekts.
+    tasks:
+      - name: Übergabeprotokoll erstellen
+        type: action
+        description: Zustand, Zählerstände und mitgegebene Unterlagen dokumentieren.
+      - name: Versicherungen umschreiben
+        type: action
+        description: Gebäudeversicherung auf neuen Eigentümer umschreiben.
+      - name: Objekt aktivieren
+        type: action
+        description: Objekt in immoJUMP als Bestand (aktiv) markieren.
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Bestand aktiv

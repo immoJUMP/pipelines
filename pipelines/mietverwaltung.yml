@@ -1,0 +1,127 @@
+name: Mietverwaltung
+description: >
+  Pipeline für die laufende Mietverwaltung einer Immobilie –
+  von der Mietersuche über den Vertragsabschluss bis zur jährlichen Betriebskostenabrechnung.
+version: "1.0"
+trigger:
+  type: immojump_trigger
+  event: status_changed
+  filter:
+    status: Bestand aktiv
+
+stages:
+  - name: Mietersuche
+    status: Vermarktung
+    description: Freie oder werdende Einheit vermarkten und geeignete Mieter finden.
+    tasks:
+      - name: Inserat erstellen
+        type: action
+        description: >
+          Exposé mit Fotos, Grundriss, Ausstattungsmerkmalen und Mietpreis
+          auf Portalen (ImmobilienScout24, ImmoWelt, eBay Kleinanzeigen) veröffentlichen.
+      - name: Mietpreis festlegen
+        type: check
+        description: >
+          Mietpreis anhand des örtlichen Mietspiegels und der Mietpreisbremse
+          (§ 556d BGB) festlegen – max. 10 % über ortsüblicher Vergleichsmiete.
+      - name: Bewerber vorqualifizieren
+        type: check
+        description: >
+          Selbstauskunft, Schufa-Auskunft und Einkommensnachweise einholen;
+          ein Nettoeinkommen von mind. der dreifachen Kaltmiete wird empfohlen
+          (Auswahl muss AGG-konform und sachlich begründet sein).
+        automation:
+          node: ImmoJump
+          operation: assignTag
+          params:
+            tag: Mietersuche aktiv
+
+  - name: Mieterauswahl
+    status: Mieterauswahl
+    description: Geeignetsten Mieter aus den Bewerbungen auswählen.
+    tasks:
+      - name: Besichtigungstermine durchführen
+        type: action
+        description: Einzelbesichtigungen oder offene Besichtigung mit Interessenten abhalten.
+      - name: Bonitätsprüfung durchführen
+        type: check
+        description: >
+          Schufa-Auskunft, Mietschuldenfreiheitsbescheinigung vom Vorvermieter
+          und aktuelle Gehaltsabrechnungen auswerten.
+      - name: Mieter auswählen und informieren
+        type: action
+        description: >
+          Ausgewählten Mieter benachrichtigen; abgelehnten Bewerbern
+          diskriminierungsfreie Absage erteilen (AGG beachten).
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Mietvertrag in Vorbereitung
+
+  - name: Vertragsabschluss
+    status: Mietvertrag in Vorbereitung
+    description: Mietvertrag aufsetzen und unterzeichnen.
+    tasks:
+      - name: Mietvertrag erstellen
+        type: action
+        description: >
+          Aktuellen Mustermietvertrag (z. B. vom Haus & Grund Verlag) verwenden;
+          Mietdauer, Kaution (max. 3 Nettokaltmieten), Nebenkosten,
+          Schönheitsreparaturen und Hausordnung einbeziehen.
+      - name: Mietvertrag unterzeichnen
+        type: action
+        description: Mietvertrag von allen Parteien unterzeichnen lassen.
+      - name: Kaution einziehen
+        type: action
+        description: >
+          Kaution (max. 3 Nettokaltmieten) auf separatem Kautionskonto
+          zu banküblichem Zinssatz anlegen.
+        automation:
+          node: ImmoJump
+          operation: assignTag
+          params:
+            tag: Kaution hinterlegt
+
+  - name: Wohnungsübergabe
+    status: Übergabe
+    description: Wohnung an neuen Mieter übergeben.
+    tasks:
+      - name: Übergabeprotokoll erstellen
+        type: action
+        description: >
+          Zustand aller Räume, Zählerstände (Strom, Gas, Wasser, Heizung),
+          Anzahl der Schlüssel und vorhandene Mängel dokumentieren.
+      - name: Schlüssel übergeben
+        type: action
+        description: Alle Schlüssel (Wohnung, Keller, Briefkasten, Hauseingang) übergeben.
+        automation:
+          node: ImmoJump
+          operation: updateStatus
+          params:
+            status: Vermietet
+
+  - name: Laufende Verwaltung
+    status: Vermietet
+    description: Laufende Betreuung des Mietverhältnisses und der Immobilie.
+    tasks:
+      - name: Mieteingänge überwachen
+        type: check
+        description: Monatlichen Mieteingang kontrollieren und bei Zahlungsverzug mahnen.
+      - name: Instandhaltungsmaßnahmen beauftragen
+        type: action
+        description: >
+          Gemeldete Mängel prüfen (Verantwortung Vermieter vs. Mieter),
+          Handwerker beauftragen und Abschluss dokumentieren.
+      - name: Betriebskostenabrechnung erstellen
+        type: action
+        description: >
+          Jährliche Betriebskostenabrechnung bis spätestens 12 Monate nach
+          Ablauf des Abrechnungszeitraums erstellen und dem Mieter zustellen
+          (§ 556 BGB).
+      - name: Mietanpassung prüfen
+        type: check
+        description: >
+          Alle 15 Monate Mieterhöhung bis zur ortsüblichen Vergleichsmiete
+          prüfen (§ 558 BGB) – max. 20 % (oder 15 % in angespannten Märkten)
+          in drei Jahren.
